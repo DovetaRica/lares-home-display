@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+*.local.*
+config/ha_token*
+config/entities.yaml
+output/
+runtime/
+.venv/
+.pytest_cache/
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+*.log

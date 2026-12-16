@@ -1,0 +1,4 @@
+normal_seconds: 60
+debounce_seconds: 30
+minimum_seconds: 60
+full_refresh_interval: 21600

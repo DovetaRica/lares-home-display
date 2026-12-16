@@ -1,0 +1,75 @@
+# Synthetic IDs only. Copy to entities.local.yaml (gitignored).
+# Bindings may use an entity + optional attribute, or a constant value.
+entities:
+  home_mode: {entity: input_select.example_home_mode}
+  outdoor_lux: {entity: sensor.example_outdoor_lux}
+  outdoor_cct: {entity: sensor.example_outdoor_cct}
+  weather: {entity: weather.example_home}
+  sunset: {entity: sensor.example_sunset}
+rooms:
+  study:
+    label: Study
+    presence: {entity: binary_sensor.example_study_presence}
+    temperature: {entity: sensor.example_study_temperature}
+    humidity: {entity: sensor.example_study_humidity}
+    lux: {entity: sensor.example_study_lux}
+    target_lux: {value: 400}
+    light: {entity: light.example_study_main}
+    lighting_mode: {entity: sensor.example_study_lighting_mode}
+    curtain: {entity: cover.example_study_curtain}
+  living:
+    label: Living
+    presence: {entity: binary_sensor.example_living_presence}
+    lux: {entity: sensor.example_living_lux}
+    target_lux: {value: 350}
+    light: {entity: light.example_living_main}
+  bedroom:
+    label: Bedroom
+    presence: {entity: binary_sensor.example_bedroom_presence}
+    light: {entity: light.example_bedroom_main}
+system:
+  NAS: {entity: binary_sensor.example_nas_available}
+alerts:
+  - key: water
+    entity: binary_sensor.example_water
+    text: Water detected near the utility room.
+    priority: 0
+  - key: smoke
+    entity: binary_sensor.example_smoke
+    text: Smoke detected. Check the home immediately.
+    priority: 0
+  - key: front_door
+    entity: binary_sensor.example_front_door
+    text: Front door has been open for over ten minutes.
+    priority: 1
+    after_seconds: 600
+schedule:
+  - entity: calendar.example_home
+    title_attribute: message
+    time_attribute: start_time
+  - entity: sensor.example_delivery
+    title: Package arriving
+    time_attribute: expected_at
+    priority: 1
+    kind: delivery
+maintenance:
+  - key: study_window_battery
+    label: Study window
+    kind: battery
+    entity: sensor.example_window_battery
+    below: 20
+  - key: bedroom_filter
+    label: Bedroom filter
+    kind: filter
+    entity: sensor.example_filter_remaining
+    below: 10
+appliances:
+  - key: dishwasher
+    label: Dishwasher
+    entity: sensor.example_dishwasher_operation
+    active_states:
+      run: Running
+    progress:
+      entity: sensor.example_dishwasher_progress
+    remaining:
+      entity: sensor.example_dishwasher_remaining

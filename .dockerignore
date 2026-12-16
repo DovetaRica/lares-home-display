@@ -1,0 +1,15 @@
+# Explicit public build context. Private files are supplied only at runtime.
+**
+!pyproject.toml
+!README.md
+!LICENSE
+!src/
+!src/lares_display/
+!src/lares_display/**
+!config/
+!config/display.yaml
+!config/refresh.yaml
+!config/insight.yaml
+!config/entities.example.yaml
+**/__pycache__/**
+**/*.pyc

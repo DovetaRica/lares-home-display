@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lares-home-display"
+version = "0.1.5"
+description = "A context-aware, E-Ink-native interface for smart homes"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = ["Pillow>=12.0,<13", "PyYAML>=6.0,<7", "websockets>=15,<18", "python-dotenv>=1.0,<2", "tzdata>=2024.1; platform_system == 'Windows'"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "build>=1,<2"]
+
+[project.scripts]
+lares-display = "lares_display.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+lares_display = ["defaults/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"

@@ -1,0 +1,13 @@
+include LICENSE README.md .env.example .gitignore
+include Dockerfile .dockerignore compose.example.yaml render_preview.py
+recursive-include config *.yaml
+recursive-exclude config *.local.yaml entities.yaml
+recursive-include scripts *.py
+recursive-include tests *.py
+recursive-include docs *.md *.png
+prune docs/legacy
+prune nas
+prune arduino
+prune runtime
+prune output
+global-exclude *.pyc

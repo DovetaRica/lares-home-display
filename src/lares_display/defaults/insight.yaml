@@ -1,0 +1,6 @@
+daylight_drop_fraction: 0.30
+daylight_min_lux: 100
+compensation_min_percent: 8
+temperature_low: 16
+temperature_high: 28
+event_notice_minutes: 30
